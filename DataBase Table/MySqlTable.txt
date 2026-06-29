@@ -1,0 +1,72 @@
+-- Database: daycare_db
+
+CREATE TABLE `bookings` (
+  `BookingID` int NOT NULL AUTO_INCREMENT,
+  `ParentID` int NOT NULL,
+  `CaretakerID` int NOT NULL,
+  `ChildID` int NOT NULL,
+  `Date` date NOT NULL,
+  `TimeFrom` time NOT NULL,
+  `TimeTo` time NOT NULL,
+  `Status` enum('Pending','Accepted','Cancelled') DEFAULT 'Pending',
+  PRIMARY KEY (`BookingID`),
+  KEY `ParentID` (`ParentID`),
+  KEY `CaretakerID` (`CaretakerID`),
+  KEY `ChildID` (`ChildID`),
+  CONSTRAINT `bookings_ibfk_1` FOREIGN KEY (`ParentID`) REFERENCES `parents` (`ParentID`) ON DELETE CASCADE,
+  CONSTRAINT `bookings_ibfk_2` FOREIGN KEY (`CaretakerID`) REFERENCES `caretakers` (`CaretakerID`) ON DELETE CASCADE,
+  CONSTRAINT `bookings_ibfk_3` FOREIGN KEY (`ChildID`) REFERENCES `children` (`ChildID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE `caretakers` (
+  `CaretakerID` int NOT NULL AUTO_INCREMENT,
+  `Name` varchar(100) NOT NULL,
+  `Email` varchar(100) NOT NULL,
+  `Password` varchar(255) NOT NULL,
+  `Phone` varchar(20) DEFAULT NULL,
+  `AvailableFrom` time DEFAULT NULL,
+  `AvailableTo` time DEFAULT NULL,
+  `FeePerHour` decimal(10,2) DEFAULT NULL,
+  `IsVerified` tinyint(1) DEFAULT '0',
+  `ProfilePic` longblob,
+  PRIMARY KEY (`CaretakerID`),
+  UNIQUE KEY `Email` (`Email`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE `children` (
+  `ChildID` int NOT NULL AUTO_INCREMENT,
+  `ParentID` int NOT NULL,
+  `Name` varchar(100) NOT NULL,
+  `DateOfBirth` date DEFAULT NULL,
+  `Gender` enum('Male','Female','Other') DEFAULT NULL,
+  `ProfilePic` longblob,
+  PRIMARY KEY (`ChildID`),
+  KEY `ParentID` (`ParentID`),
+  CONSTRAINT `children_ibfk_1` FOREIGN KEY (`ParentID`) REFERENCES `parents` (`ParentID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE `parents` (
+  `ParentID` int NOT NULL AUTO_INCREMENT,
+  `Name` varchar(100) NOT NULL,
+  `Email` varchar(100) NOT NULL,
+  `Password` varchar(255) NOT NULL,
+  `Phone` varchar(20) DEFAULT NULL,
+  `ProfilePic` longblob,
+  PRIMARY KEY (`ParentID`),
+  UNIQUE KEY `Email` (`Email`)
+) ENGINE=InnoDB AUTO_INCREMENT=23 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE `payments` (
+  `PaymentID` int NOT NULL AUTO_INCREMENT,
+  `BookingID` int NOT NULL,
+  `Amount` decimal(10,2) NOT NULL,
+  `PaymentDate` datetime DEFAULT CURRENT_TIMESTAMP,
+  `Status` enum('Paid','Unpaid') DEFAULT 'Unpaid',
+  PRIMARY KEY (`PaymentID`),
+  KEY `BookingID` (`BookingID`),
+  CONSTRAINT `payments_ibfk_1` FOREIGN KEY (`BookingID`) REFERENCES `bookings` (`BookingID`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
