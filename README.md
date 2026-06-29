@@ -1,12 +1,12 @@
-Child Care Management System
+##Child Care Management System
 
 A desktop-based Child Care Management System developed using C# and the .NET Framework. This application is designed to simplify the management of child care centers by providing an efficient way to manage children, parents, staff, admissions, attendance, and related records through an intuitive graphical user interface.
 
-📌 Project Overview
+#📌 Project Overview
 
 The Child Care Management System aims to replace traditional paper-based record keeping with a digital solution. It enables administrators to efficiently organize and maintain child care information while reducing manual work and improving data accuracy.
 
-✨ Features
+#✨ Features
 User Authentication (Admin Login)
 Child Registration and Management
 Parent Information Management
@@ -25,12 +25,12 @@ IDE: Visual Studio
 UI Framework: Windows Forms
 Database: SQL Server
 
-👨‍💻 Author
+#👨‍💻 Author
 
 Sazid Ahmed
 
 Computer Science & Engineering Student
 
-📄 License
+#📄 License
 
 This project is developed for educational and academic purposes.
